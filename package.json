@@ -14,6 +14,8 @@
     "test:dynamic-inputs": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/dynamic-inputs.test.mjs",
     "test:managed-output": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/managed-output.test.mjs",
     "test:engine": "node scripts/engine-smoke.mjs",
+    "test:site": "node scripts/site.mjs test",
+    "site": "node scripts/site.mjs",
     "lint": "eslint --quiet src scripts language-packs esbuild.config.mjs manifest.json LICENSE",
     "smoke": "node scripts/smoke.mjs",
     "smoke:matrix": "npm run smoke -- --profile minimal && npm run smoke -- --profile systems && npm run smoke -- --profile proofs && npm run smoke -- --profile ebpf && npm run smoke -- --profile full",
@@ -32,6 +34,7 @@
     "eslint": "^9.39.4",
     "eslint-plugin-obsidianmd": "^0.3.0",
     "globals": "^14.0.0",
+    "markdown-it": "^15.0.3",
     "obsidian": "^1.6.5",
     "typescript": "^5.5.4"
   },
