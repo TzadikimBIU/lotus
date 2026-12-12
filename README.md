@@ -18,6 +18,65 @@ Each block receives an ID derived from these values:
 
 That ID is used for output replacement and toolbar state. Rerunning a block updates the existing output panel instead of appending another panel.
 
+## Static site
+
+Lotus can also turn a vault into a static site. Every block runs once at build time through the same runners the plugin uses, the output gets baked into the page and the result is cached by block ID, so a rebuild only reruns the blocks whose source changed
+
+Point it at a vault and an output folder:
+
+```
+npm run -s site -- build ~/vault -o site --run
+```
+
+A vault with eleven blocks across ten toolchains builds cold in about 20 seconds, most of it Go compiling, and the same command again comes straight from cache in about 150 ms
+
+Blocks only execute when you pass `--run`, otherwise the build renders whatever is already cached. Nothing is ever written back into the vault, and only files that a note actually links to end up in the output
+
+The result is plain HTML with a folder tree, wikilinks, callouts, backlinks, heading anchors and charts drawn as self contained SVG in a Graphviz style, and each note can set its own tab title, icon and fonts
+
+The same notes still run inside Obsidian from the command palette:
+
+```
+Lotus: Run all supported code blocks in current note
+```
+
+### Theming
+
+Site settings live in `.lotus/site.json` inside the vault, or in any file passed with `--config`. Fonts take a CSS font stack or one of the presets `sans`, `serif`, `latex`, `times`, `humanist`, `geometric`, `rounded`, `slab`, `mono` and `latex-mono`, and font files inside the vault are bundled with `@font-face` so readers see them without installing anything:
+
+```json
+{
+  "title": "lab notes",
+  "icon": "lotus",
+  "css": "theme/site.css",
+  "theme": {
+    "font": "latex",
+    "codeFont": "mono",
+    "fontSize": 18,
+    "accent": "#1f4fa8",
+    "fonts": [{ "family": "Latin Modern Roman", "src": "theme/fonts/lmroman10-regular.otf" }]
+  }
+}
+```
+
+The icon can be an emoji, an image in the vault or `lotus`, which is the default and draws the lotus in the same purple Obsidian uses for its accent
+
+Each note can override its tab and its look from frontmatter. `title` and `icon` set the browser tab, `cssclasses` hooks into your stylesheet and the theme keys override the site theme for that page only:
+
+```yaml
+title: arithmetic, three ways
+icon: "∀"
+font: serif
+accent: "#7a1f1f"
+cssclasses: [proof]
+```
+
+The theme keys a note understands:
+
+```
+font  heading-font  code-font  font-size  line-height  width  accent  background  text  code-background
+```
+
 ## Installation
 
 ### Via Community Plugins

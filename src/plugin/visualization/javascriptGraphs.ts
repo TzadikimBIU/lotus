@@ -4,9 +4,8 @@ import type JXG from "jsxgraph";
 import type cytoscape from "cytoscape";
 import type { lotusDisplayRenderer, lotusDisplayRendererContext, lotusDisplayRendererCleanup } from "../../engine/types";
 
-export const LOTUS_D3_MIME = "application/vnd.lotus.d3+json";
-export const LOTUS_PLOTLY_MIME = "application/vnd.lotus.plotly+json";
-export const PLOTLY_MIME = "application/vnd.plotly.v1+json";
+import { LOTUS_D3_MIME, LOTUS_PLOTLY_MIME, PLOTLY_MIME } from "../../engine/site/render";
+export { LOTUS_D3_MIME, LOTUS_PLOTLY_MIME, PLOTLY_MIME };
 export const LOTUS_JSXGRAPH_MIME = "application/vnd.lotus.jsxgraph+json";
 export const LOTUS_ELK_MIME = "application/vnd.lotus.elk+json";
 export const ELK_MIME = "application/vnd.elk+json";

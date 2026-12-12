@@ -215,6 +215,11 @@ export function readStoredNoteHash(source: string): string | null {
   return typeof value === "string" && /^[a-f0-9]{64}$/i.test(value.trim()) ? value.trim().toLowerCase() : null;
 }
 
+export function readNoteFrontmatter(source: string): Record<string, unknown> {
+  const frontmatter = splitFrontmatter(source);
+  return frontmatter ? parseFrontmatterRecord(frontmatter.yaml) : {};
+}
+
 export function readReproducibilityFrontmatter(source: string): Record<string, unknown> | null {
   const frontmatter = splitFrontmatter(source);
   if (!frontmatter) {
